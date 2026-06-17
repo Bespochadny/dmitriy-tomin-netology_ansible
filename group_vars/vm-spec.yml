@@ -1,0 +1,4 @@
+
+docker_release: 27.3.1
+user: user # your user on servers
+compose_ver: v2.29.3

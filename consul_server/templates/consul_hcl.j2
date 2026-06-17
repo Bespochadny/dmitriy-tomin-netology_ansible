@@ -1,0 +1,16 @@
+datacenter = "name_of_dc"
+bootstrap_expect = 1
+server = true
+data_dir = "/var/consul"
+log_level = "INFO"
+client_addr = "0.0.0.0"
+bind_addr = "ip_address_of_server"
+node_name = "consul-01"
+leave_on_terminate = true
+rejoin_after_leave = true
+connect{
+        enabled = true
+}
+ui_config{
+        enabled = true
+}

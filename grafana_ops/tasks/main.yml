@@ -1,0 +1,27 @@
+---
+- name: Create parent dir for grafana_ops
+  file:
+    path: /home/{{ user }}/grafana_ops
+    mode: "0755"
+    state: directory
+
+
+
+
+- name: Copy content of prometheus 
+  ansible.builtin.copy:
+    src: files/  #  if path ends with /, only inside contents of that directory are copied to destination. Otherwise, if it does not end with /, the directory itself with all contents is copied.
+    dest: /home/{{ user }}/grafana_ops
+
+- name: Create grafana data_dir
+  file:
+    path: /home/{{ user }}/grafana_ops/
+    state: directory
+    recurse: yes
+    owner: "{{ user }}"
+    group: "{{ user }}" 
+
+- name: cd & compose up
+  ansible.builtin.shell:
+    cmd: docker-compose up -d
+    chdir: /home/{{ user }}/grafana_ops/

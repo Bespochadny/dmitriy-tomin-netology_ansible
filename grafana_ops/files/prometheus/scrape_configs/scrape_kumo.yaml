@@ -1,0 +1,22 @@
+scrape_configs:
+  - job_name: 'kumo-xx'
+    scrape_interval: 30s
+    scheme: http
+    static_configs:
+      - targets: ['x.x.x.x:3001']
+#        lablels:
+#          stage: dev
+#          service: kumo
+    basic_auth:
+      password: uk1_ixV8jxxxxxxxxx
+
+  - job_name: 'kumo-yyy'
+    scrape_interval: 30s
+    scheme: http
+    static_configs:
+      - targets: ['y.y.y.y:3001']
+#        lablels:
+#          stage: dev
+#          service: kumo
+    basic_auth:
+      password: uk1_3O0I3BZOyyyyyyyy

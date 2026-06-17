@@ -1,0 +1,23 @@
+
+    - name: Create user with full details
+      ansible.builtin.user:
+        name: test.user
+        comment: "Application deployment user"
+        shell: /bin/bash
+        home: /home/test.user
+        create_home: yes
+        state: present
+
+    - name: Add user to sudoers file
+      ansible.builtin.lineinfile:
+        path: /etc/sudoers.d/90-cloud-init-users
+        line: 'test.user.elbai ALL=(ALL:ALL) NOPASSWD:ALL'
+        validate: 'visudo -cf %s'
+
+    - name: Add SSH authorized key for deployer
+      ansible.posix.authorized_key:
+        user: test.user
+        key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIkN0iLN5DugGYc/bdrUxp3FH1P1 le@test.local"
+        key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINaaXnm5/YTOpff5ca5ca3/EIVzU d.r@test"
+        key: "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIMQ/RnYCoyTttPaYFJC test.user@gmail.com"
+        state: present

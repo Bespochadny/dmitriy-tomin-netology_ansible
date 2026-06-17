@@ -1,0 +1,34 @@
+--- 
+
+    - name: Creates directory
+      ansible.builtin.file:
+        path: /home/{{ user }}/sonar
+        state: directory
+
+    - name: Add compose file
+      ansible.builtin.template:
+        src: docker-compose.j2
+        dest: /home/{{ user }}/sonar/docker-compose.yml
+        mode: preserve
+
+    - name: Recursively change ownership
+      file:
+        path: /home/{{ user }}/sonar/
+        state: directory
+        recurse: yes
+        owner: "{{ user }}"
+        group: "{{ user }}"
+
+    - name: Sysctl set vm.max_map_count
+      ansible.posix.sysctl:
+        name: vm.max_map_count
+        value: '262144'
+        sysctl_file: /etc/sysctl.conf
+        reload: True
+
+    - name: cd & compose up
+      ansible.builtin.shell:
+        cmd: docker-compose up -d
+        chdir: /home/{{ user }}/sonar/
+
+

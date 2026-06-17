@@ -1,0 +1,32 @@
+
+docker_release: 27.5.1 #27.3.1
+user: user #your user on servers
+compose_ver: v2.40.3  #v2.29.3
+#ansible_ssh_host:
+
+# vars file for prometheus
+prometheus_user: prometheus
+node_exporter_user: node_exporter
+prometheus_dest_dir: /etc/prometheus
+prometheus_data_dir: /var/lib/prometheus
+service_dest_dir: /etc/systemd/system
+prometheus_download_dir: /tmp/prometheus-2.48.0.linux-amd64
+node_exporter_download_dir: /tmp/node_exporter-1.8.2.linux-amd64
+prometheus_download_url: https://github.com/prometheus/prometheus/releases/download/v2.48.0/prometheus-2.48.0.linux-amd64.tar.gz
+node_exporter_download_url: https://github.com/prometheus/node_exporter/releases/download/v1.8.2/node_exporter-1.8.2.linux-amd64.tar.gz
+# vars file for prometheus
+
+# vars file for consul
+consul_user: consul
+consul_archive: consul_1.20.1_linux_amd64.zip
+consul_dest_dir: /etc/consul
+consul_data_dir: /var/lib/consul
+consul_service_dest_dir: /etc/systemd/system
+consul_download_dir: /tmp/consul_1.20.1_linux_amd64.zip
+consul_download_url: https://releases.hashicorp.com/consul/1.20.1/consul_1.20.1_linux_amd64.zip
+# vars file for consul
+
+
+
+
+

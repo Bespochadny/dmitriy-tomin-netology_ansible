@@ -1,0 +1,72 @@
+
+services:
+  dind:
+    image: docker:dind
+    restart: always
+    privileged: true
+    environment:
+      DOCKER_TLS_CERTDIR: /certs
+      DOCKER_TLS_SAN: DNS:dind
+    volumes:
+      - dind-storage:/var/lib/docker
+      - dind-certs:/certs
+    healthcheck:
+      test: ["CMD", "docker", "info"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+
+  register-runner:
+    image: gitlab/gitlab-runner:latest
+    restart: 'no'
+    depends_on:
+      dind:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        if [ ! -f /etc/gitlab-runner/config.toml ]; then
+          echo "Config does not exist, registering runner..."
+          gitlab-runner register \
+            --non-interactive \
+            --locked=false \
+            --name=${RUNNER_NAME:-"GitLab Runner"} \
+            --executor=docker \
+            --docker-image=alpine:latest \
+            --docker-host=tcp://dind:2376 \
+            --tag-list=${RUNNER_TAGS:-"docker,alpine"} \
+            --run-untagged=${RUN_UNTAGGED:-true} \
+            --docker-network-mode=host \
+            --docker-volumes=/certs/client:/certs/client:ro \
+            --docker-volumes=/var/run/docker.sock:/var/run/docker.sock
+        else
+          echo "Runner config already exists, skipping registration"
+        fi
+    environment:
+      - CI_SERVER_URL=${CI_SERVER_URL}
+      - REGISTRATION_TOKEN=${REGISTRATION_TOKEN}
+      - DOCKER_TLS_VERIFY=1
+      - DOCKER_CERT_PATH=/certs/client
+    volumes:
+      - runner-cfg:/etc/gitlab-runner:z
+      - dind-certs:/certs:ro
+
+  runner:
+    image: gitlab/gitlab-runner:latest
+    restart: always
+    depends_on:
+      dind:
+        condition: service_healthy
+    environment:
+      - DOCKER_HOST=tcp://dind:2376
+      - DOCKER_TLS_VERIFY=1
+      - DOCKER_CERT_PATH=/certs/client
+    volumes:
+      - runner-cfg:/etc/gitlab-runner:z
+      - dind-certs:/certs:ro
+
+volumes:
+  dind-storage:
+  dind-certs:
+  runner-cfg:

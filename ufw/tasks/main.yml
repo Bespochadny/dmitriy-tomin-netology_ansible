@@ -1,0 +1,87 @@
+---
+
+- name: Allow 22 for ssh
+  community.general.ufw:
+    rule: allow
+    proto: tcp
+    port: '22'
+    src: '{{ item }}'
+    comment: Allowed ssh sources
+  loop:
+    - 46.38.107.xx/32
+    - 217.73.119.xx/32
+    - 147.45.159.xx/32
+    - 138.68.73.xx/32
+    - 79.120.76.1xx/32
+    - 185.96.163.xx/32
+
+- name: Allow 80 for web-1
+  community.general.ufw:
+    rule: allow
+    proto: tcp
+    port: '80'
+    src: '{{ item }}'
+    comment: Allow web console-1
+  loop:
+    - 46.38.107.xx/32
+    - 217.73.119.xx/32
+    - 147.45.159.xx/32
+    - 138.68.73.xx/32
+    - 79.120.76.1xx/32
+    - 185.96.163.xx/32
+
+- name: Allow 81 for web-2
+  community.general.ufw:
+    rule: allow
+    proto: tcp
+    port: '81'
+    src: '{{ item }}'
+    comment: Allow web console-2
+  loop:
+    - 46.38.107.xx/32
+    - 217.73.119.xx/32
+    - 147.45.159.xx/32
+    - 138.68.73.xx/32
+    - 79.120.76.1xx/32
+    - 185.96.163.xx/32
+
+- name: Allow 9100 for metrics
+  community.general.ufw:
+    rule: allow
+    proto: tcp
+    port: '9100'
+    src: '{{ item }}'
+    comment: Allowed prometheus sources
+  loop:
+    - 46.38.107.xx/32
+    - 217.73.119.xx/32
+    - 147.45.159.xx/32
+    - 138.68.73.xx/32
+    - 79.120.76.xx/32
+    - 185.96.163.xx/32
+
+- name: Allow 443 for service-1
+  community.general.ufw:
+    rule: allow
+    port: '443'
+    proto: tcp
+    comment: Allow inbound service-1
+
+- name: Allow 444 for service-2
+  community.general.ufw:
+    rule: allow
+    port: '444'
+    proto: tcp
+    comment: Allow inbound service-2
+
+- name: ALL Outgoing allow
+  community.general.ufw:
+    state: enabled
+    direction: outgoing
+    policy: allow
+
+- name: ALL Incoming deny
+  community.general.ufw:
+    state: enabled
+    direction: incoming
+    policy: deny

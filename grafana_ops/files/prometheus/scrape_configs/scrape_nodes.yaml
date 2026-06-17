@@ -1,0 +1,15 @@
+scrape_configs:
+  - job_name: 'nodes_uptime'
+    scrape_interval: 60s
+    static_configs:
+      - targets: ['94.z.z.z:9100']
+        labels:
+          stage: dev
+#      - targets: ['10.177.z.z:9100']
+#        labels:
+#          service: node
+#          stage: prod
+#      - targets: ['10.177.q.q:9100']
+#        labels:
+#          service: node
+#          stage: prod

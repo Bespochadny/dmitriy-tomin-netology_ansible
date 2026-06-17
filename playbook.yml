@@ -1,0 +1,31 @@
+---
+
+- name: COMMON_PLAY
+  hosts: vm
+  become: true
+  remote_user: "{{ user }}"
+
+  roles:
+     # - config_os
+     # - consul_server
+     # - consul_client
+     # - prom_nexporter
+     # - docker
+     # - kumo
+     # - jenkins
+     # - sonar
+     # - nexus
+     # - grafana_ops
+     # - ufw
+     # - users
+
+- name: SPEC_PLAY
+  hosts: vm-spec
+  become: true
+  remote_user: "{{ user }}"
+  roles:
+    # - config_os
+    # - docker
+    # - nfs-srv
+    # - kumo
+    # - nexus

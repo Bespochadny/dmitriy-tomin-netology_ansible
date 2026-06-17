@@ -1,0 +1,50 @@
+route:
+#    receiver: 'telegram_infra'
+    group_wait: 10s
+    group_interval: 1m
+#    repeat_interval: 5m   
+    receiver: default
+    routes:
+    - match:
+        stage: dev
+      receiver: telegram_dev
+      continue: true
+    - match:
+        stage: prod
+      receiver: telegram_prod
+      continue: true
+
+templates:
+  - './template/*.tmpl'
+
+receivers:
+    - name: 'default'
+      telegram_configs:
+          - bot_token: 1482708208:AAFRl-zxxxxxxxx
+            chat_id: -494452xxxxx
+            parse_mode: 'HTML'
+            send_resolved: true
+            message: '{{ template "telegram.default" . }}'
+
+   
+    - name: 'telegram_infra'
+      telegram_configs:
+          - bot_token: 5523967324:AA
+            chat_id: -100
+            parse_mode: 'HTML'
+
+    - name: 'telegram_dev'
+      telegram_configs:
+          - bot_token: 5568777185:AA
+            chat_id: -100
+            parse_mode: 'HTML'
+            send_resolved: true
+            message: '{{ template "telegram.default" . }}'
+
+    - name: 'telegram_prod'
+      telegram_configs:
+          - bot_token: 5672376521:AA
+            chat_id: -100
+            parse_mode: 'HTML'
+            send_resolved: true
+            message: '{{ template "telegram.default" . }}'

@@ -1,0 +1,62 @@
+---
+
+- name: Display IP address
+  debug:
+    var: ansible_default_ipv4.address
+
+- name: Install dependencies
+  ansible.builtin.apt:
+    name:
+      - unzip
+
+- name: Copy file with owner and permissions
+  ansible.builtin.copy:
+    src: files/
+    dest: /tmp
+    owner: "{{ user }}"
+    group: "{{ user }}"
+    mode: '0755'
+
+- name: Create user for consul
+  user:
+    name: "{{ consul_user }}"  # Username
+    state: present  # Ensure the user is present
+    createhome: no  # Create the user's home directory  
+    shell: /usr/sbin/nologin
+    append: yes
+
+- name: Install consul
+  unarchive:
+    src: "/tmp/{{ consul_archive }}"
+    dest: /usr/local/bin
+    owner: "{{ consul_user }}"
+    group: "{{ consul_user }}"   
+    mode: '0775'
+    remote_src: yes
+
+- name: Removing the tar file of consul
+  file:
+    path: "{{ consul_download_dir }}"
+    state: absent     
+
+- name: Create Consul directory /etc/consul.d
+  file:
+    path: /etc/consul.d
+    state: directory
+
+- name: Copy file service.json
+  template:
+    src: templates/service_json.j2
+    dest: /etc/consul.d/service.json
+ 
+- name: Copy file consul.hcl
+  template:
+    src: templates/consul_hcl.j2
+    dest: /etc/consul.d/consul.hcl
+
+- name: Create consul systemd service file
+  template:
+    src: templates/consul_client.j2
+    dest: "{{ service_dest_dir }}/consul.service" 
+  notify:
+  - restart consul

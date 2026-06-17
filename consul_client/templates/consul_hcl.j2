@@ -1,0 +1,15 @@
+{
+ "datacenter": "dtomin_dc",
+ "data_dir": "/var/consul",
+ "log_level": "INFO",
+ "enable_syslog": true,
+ "enable_debug": true,
+ "enable_script_checks": true,
+ "server": false,
+ "leave_on_terminate": true,
+ "rejoin_after_leave": true,
+ "bind_addr": "{{ ansible_default_ipv4.address }}", 
+ "retry_join": [
+    "10.255.0.1"
+    ]
+}
